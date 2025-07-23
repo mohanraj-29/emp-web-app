@@ -1,0 +1,23 @@
+﻿@* Views/Shared/_Header.cshtml *@
+<header>
+    <nav class="navbar navbar-expand-md navbar-light bg-primary">
+        <a class="navbar-brand" href="/">
+            <img src="~/images/logo.png" alt="Logo" style="height: 40px;" />
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mr-auto">
+                <!-- Add any additional menu items here if needed -->
+            </ul>
+            <div class="navbar-nav">
+                <a href="/" class="nav-item nav-link">Home</a>
+                <a href="/Account/ResetPassword" class="nav-item nav-link">Reset Password</a>
+                <form asp-action="Logout" asp-controller="Login" method="post" class="nav-item logout-form">
+                    <button class="btn btn-outline-light" type="submit" onclick="confirmLogout(event)">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+</header>

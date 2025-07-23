@@ -1,0 +1,53 @@
+﻿@model Emp_Web_App.Models.TimeSheet
+
+@{
+    ViewData["Title"] = "Time Sheet Details";
+}
+
+<h2>Time Sheet Details</h2>
+
+<div>
+    <h4>Time Sheet</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Name
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Name
+        </dd>
+        <dt class="col-sm-2">
+            Date
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Date.ToString("yyyy-MM-dd")
+        </dd>
+        <dt class="col-sm-2">
+            Project
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Project
+        </dd>
+        <dt class="col-sm-2">
+            Hours
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Hours
+        </dd>
+        <dt class="col-sm-2">
+            Remarks
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Remarks
+        </dd>
+        <dt class="col-sm-2">
+            Task
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Task
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="EmployeeHome">Back to List</a>
+</div>

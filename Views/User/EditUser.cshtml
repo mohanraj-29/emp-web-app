@@ -1,0 +1,40 @@
+﻿@model Emp_Web_App.Models.User
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit User</title>
+    <link rel="stylesheet" type="text/css" href="~/css/site.css" />
+</head>
+<body>
+    <h2>Edit User</h2>
+    <form asp-action="EditUser" method="post">
+        <div class="form-group">
+            <label for="Username">Name</label>
+            <input type="text" id="Username" name="Username" value="@Model.Username" required />
+        </div>
+        <div class="form-group">
+            <label for="EmpId">Employee ID</label>
+            <input type="text" id="EmpId" name="EmpId" value="@Model.EmpId" required />
+        </div>
+        <div class="form-group">
+            <label for="Email">Email</label>
+            <input type="email" id="Email" name="Email" value="@Model.Email" required />
+        </div>
+        <div class="form-group">
+            <label for="ContactNumber">Contact Number</label>
+            <input type="text" id="ContactNumber" name="ContactNumber" value="@Model.ContactNumber" required />
+        </div>
+        <div class="form-group">
+            <label for="Project">Project</label>
+            <input type="text" id="Project" name="Project" value="@Model.Project" required />
+        </div>
+        <div class="form-group">
+            <label for="UserRole">User Role</label>
+            <input type="text" id="UserRole" name="UserRole" value="@Model.UserRole" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="ListUsers" asp-controller="User" class="btn btn-secondary">Cancel</a>
+    </form>
+</body>
+</html>

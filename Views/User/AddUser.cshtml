@@ -1,0 +1,67 @@
+﻿@model Emp_Web_App.Models.User
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add New User</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="~/css/site.css" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.css" />
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.21/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="~/css/custom.css" />
+</head>
+<body>
+    <div class="container-fluid">
+        @*  @Html.Partial("_Header") *@
+        <h2>Add New User</h2>
+        <form asp-action="AddUser" method="post">
+            <div class="form-group">
+                <label for="Username">Name</label>
+                <input type="text" class="form-control" id="Username" name="Username" required />
+            </div>
+            <div class="form-group">
+                <label for="EmpId">Employee ID</label>
+                <input type="text" class="form-control" id="EmpId" name="EmpId" pattern="\d+" title="Employee ID must be numeric" required />
+            </div>
+            <div class="form-group">
+                <label for="Email">Email</label>
+                <input type="email" class="form-control" id="Email" name="Email" title="Enter a valid email address" required />
+            </div>
+            <div class="form-group">
+                <label for="ContactNumber">Contact Number</label>
+                <input type="text" class="form-control" id="ContactNumber" name="ContactNumber" pattern="\d{10}" title="Contact Number must be a 10-digit number" required />
+            </div>
+            <div class="form-group">
+                <label for="Project">Project</label>
+                <select class="form-control" id="Project" name="Project" required>
+                    @foreach (var project in ViewBag.Projects)
+                    {
+                        <option value="@project.Value">@project.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="UserRole">User Role</label>
+                <select class="form-control" id="UserRole" name="UserRole" required>
+                    @foreach (var role in ViewBag.UserRoles)
+                    {
+                        <option value="@role.Value">@role.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="Password">Password</label>
+                <input type="password" class="form-control" id="Password" name="Password" required />
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a asp-action="ListUsers" asp-controller="User" class="btn btn-secondary">Back</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

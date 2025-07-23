@@ -1,0 +1,75 @@
+﻿@model Emp_Web_App.Models.TimeSheet
+@{
+    ViewData["Title"] = "Add Time Sheet";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Time Sheet</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="~/css/site.css" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/dataTables.bootstrap4.min.css" />
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.21/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="~/css/custom.css" />
+</head>
+<body>
+    <div class="container-fluid">
+       @*  @Html.Partial("_Header") *@
+        <h2>Add Time Sheet</h2>
+        <form asp-action="AddTimeSheet" asp-controller="Home" method="post">
+            <div class="form-group">
+                <label for="Name">Name</label>
+                <input type="text" class="form-control" id="Name" name="Name" required />
+            </div>
+            <div class="form-group">
+                <label for="Date">Date</label>
+                <input type="date" class="form-control" id="Date" name="Date" required />
+            </div>
+            <div class="form-group">
+                <label for="Project">Project</label>
+                <select class="form-control" id="Project" name="Project" required>
+                    @foreach (var project in ViewBag.Projects)
+                    {
+                        <option value="@project.Value">@project.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="Hours">Hours</label>
+                <input type="number" class="form-control" id="Hours" name="Hours" required />
+            </div>
+            <div class="form-group">
+                <label for="Task">Task</label>
+                <select class="form-control" id="Task" name="Task" required>
+                    @foreach (var task in ViewBag.Tasks)
+                    {
+                        <option value="@task.Value">@task.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="Remarks">Remarks</label>
+                <textarea class="form-control" id="Remarks" name="Remarks"></textarea>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a asp-action="EmployeeHome" asp-controller="Home" class="btn btn-secondary">Back</a>
+            </div>
+        </form>
+    </div>
+    <script>
+        $(document).ready(function () {
+            // DataTable initialization if required in this page
+            $('#timeSheetTable').DataTable({
+                "pageLength": 5, // Limit to 5 rows per page
+                "ordering": false // Disable sorting
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="~/css/site.css" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/dataTables.bootstrap4.min.css" />
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.21/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="~/css/custom.css" />
+</head>
+<body>
+    <div class="container-fluid">
+        <h2>Employee Home</h2>
+        <a asp-action="AddTimeSheet" asp-controller="Home" class="btn btn-primary">Add Time Sheet</a>
+    </div>
+    <div class="container-fluid">
+        <form asp-action="Search" asp-controller="Home" method="get" class="form-inline mt-3">
+            <div class="form-group mb-2">
+                <label for="fromDate" class="mr-2">From Date</label>
+                <input type="date" class="form-control" id="fromDate" name="fromDate" />
+            </div>
+            <div class="form-group mx-sm-3 mb-2">
+                <label for="toDate" class="mr-2">To Date</label>
+                <input type="date" class="form-control" id="toDate" name="toDate" />
+            </div>
+            <button type="submit" class="btn btn-primary mb-2">Search</button>
+        </form>
+        <div class="table-responsive">
+            <table id="timeSheetTable" class="table table-striped mt-3">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Date</th>
+                        <th>Project</th>
+                        <th>Hours</th>
+                        <th>Remarks</th>
+                        <th>Task</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var timeSheet in Model)
+                    {
+                        <tr>
+                            <td>@timeSheet.Name</td>
+                            <td>@timeSheet.Date.ToString("yyyy-MM-dd")</td>
+                            <td>@timeSheet.Project</td>
+                            <td>@timeSheet.Hours</td>
+                            <td>@timeSheet.Remarks</td>
+                            <td>@timeSheet.Task</td>
+                            <td data-id="@timeSheet.Id">
+                                <a href="#" class="edit-link">Edit</a> |
+                                <a href="#" class="update-link" style="display:none">Update</a> |
+                                <a href="#" class="cancel-link" style="display:none">Cancel</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function () {
+            var table = $('#timeSheetTable').DataTable({
+                "pageLength": 5, // Limit to 5 rows per page
+                "ordering": false // Disable sorting
+            });
+
+            // Attach event handlers dynamically using delegated events for pagination compatibility
+            $(document).on("click", ".edit-link", function () {
+                var id = $(this).closest("td").data("id");
+                var row = $(this).closest("tr");
+                row.find("td:not(:last-child)").each(function (index) {
+                    var cell = $(this);
+                    var value = cell.text();
+                    var name = '';
+                    switch (index) {
+                        case 0: name = 'name'; break;
+                        case 1: name = 'date'; break;
+                        case 2: name = 'project'; break;
+                        case 3: name = 'hours'; break;
+                        case 4: name = 'remarks'; break;
+                        case 5: name = 'task'; break;
+                    }
+                    var input = $("<input>").attr("type", "text").addClass("form-control").val(value).attr("data-name", name);
+                    cell.html(input);
+                });
+                $(this).hide();
+                row.find(".update-link, .cancel-link").show();
+            });
+
+            $(document).on("click", ".cancel-link", function () {
+                var row = $(this).closest("tr");
+                row.find("td:not(:last-child)").each(function () {
+                    var cell = $(this);
+                    var value = cell.find("input").val();
+                    cell.text(value);
+                });
+                row.find(".edit-link").show();
+                row.find(".update-link, .cancel-link").hide();
+            });
+
+            $(document).on("click", ".update-link", function () {
+                var id = $(this).closest("td").data("id");
+                var row = $(this).closest("tr");
+                var updatedData = { id: id };
+                row.find("td:not(:last-child)").each(function () {
+                    var cell = $(this);
+                    var input = cell.find("input");
+                    var name = input.attr("data-name");
+                    var value = input.val();
+                    if (name === 'hours') {
+                        value = parseFloat(value); // Convert to float
+                    } else if (name === 'date') {
+                        value = new Date(value).toISOString(); // Convert to ISO string
+                    }
+                    updatedData[name] = value;
+                });
+                $.ajax({
+                    url: '/Home/UpdateTimeSheet',
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(updatedData),
+                    success: function (response) {
+                        if (response.success) {
+                            row.find("td:not(:last-child)").each(function () {
+                                var cell = $(this);
+                                var input = cell.find("input");
+                                cell.text(input.val());
+                            });
+                            row.find(".edit-link").show();
+                            row.find(".update-link, .cancel-link").hide();
+                        } else {
+                            alert("Failed to update timesheet.");
+                        }
+                    },
+                    error: function () {
+                        alert("Error updating timesheet.");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

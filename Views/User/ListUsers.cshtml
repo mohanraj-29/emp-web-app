@@ -1,0 +1,84 @@
+﻿@model IEnumerable<Emp_Web_App.Models.User>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="~/css/site.css" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/dataTables.bootstrap4.min.css" />
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.21/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="~/css/custom.css" />
+</head>
+<body>
+    @* <div class="header"> *@
+        <div class="container-fluid">
+           @*  @Html.Partial("_Header") *@
+            <h2>User List</h2>
+            <a asp-action="AddUser" asp-controller="User" class="btn btn-primary">Add New User</a>
+        </div>
+    @* </div> *@
+    <div class="container-fluid">
+        <form method="get" asp-action="ListUsers" class="form-inline mt-3">
+            <div class="form-group mb-2">
+                <label for="searchType" class="mr-2">Search By</label>
+                <select id="searchType" name="searchType" class="form-control">
+                    <option value="EmpId">Employee ID</option>
+                    <option value="Username">Name</option>
+                </select>
+            </div>
+            <div class="form-group mx-sm-3 mb-2">
+                <input type="text" name="searchTerm" class="form-control" placeholder="Search..." />
+            </div>
+            <button type="submit" class="btn btn-primary mb-2">Search</button>
+        </form>
+        <div class="table-responsive">
+            <table id="userTable" class="table table-striped mt-3">
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Contact Number</th>
+                        <th>Project</th>
+                        <th>User Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        <tr>
+                            <td>@user.EmpId</td>
+                            <td>@user.Username</td>
+                            <td>@user.Email</td>
+                            <td>@user.ContactNumber</td>
+                            <td>@user.Project</td>
+                            <td>@user.UserRole</td>
+                            <td>
+                                <a asp-action="EditUser" asp-route-id="@user.Id" class="btn btn-warning">Edit</a>
+                                <a asp-action="DeleteUser" asp-route-id="@user.Id" class="btn btn-danger">Delete</a>
+                                <a asp-action="ViewUser" asp-route-id="@user.Id" class="btn btn-info">View</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <a href="@Url.Action("ManagerHome", "Home")" class="btn btn-secondary mt-3">Back to Menu</a>
+    </div>
+    <script>
+        $(document).ready(function () {
+            $('#userTable').DataTable({
+                "pageLength": 5, // Limit to 5 rows per page
+                "ordering": false // Disable sorting
+            });
+        });
+    </script>
+</body>
+</html>

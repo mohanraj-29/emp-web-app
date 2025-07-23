@@ -1,0 +1,50 @@
+﻿@model Emp_Web_App.Models.ReportViewModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Report</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+</head>
+<body>
+    <div class="container mt-5">
+        @* <form asp-action="Logout" asp-controller="Login" method="post" class="logout-form">
+            <button type="submit" class="logout-button" onclick="confirmLogout(event)">Logout</button>
+        </form> *@
+        <h2>Generate Report</h2>
+        <form asp-action="GenerateReport" method="post">
+            <div class="form-group">
+                <label for="EmployeeId">Employee Name</label>
+                <select asp-for="EmployeeId" class="form-control" asp-items="ViewBag.Employees"></select>
+            </div>
+            <div class="form-group">
+                <label for="FromDate">From Date</label>
+                <input type="date" asp-for="FromDate" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="form-group">
+                <label for="ToDate">To Date</label>
+                <input type="date" asp-for="ToDate" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="form-group">
+                <label for="ReportFormat">Report Format</label>
+                <select asp-for="ReportFormat" class="form-control" asp-items="ViewBag.ReportFormats">
+                    <option value="Excel">Excel</option>
+                    <option value="PDF">PDF</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Download</button>
+                <a asp-action="ManagerHome" asp-controller="Home" class="btn btn-secondary">Back</a>
+            </div>
+        </form>
+    </div>
+    <script>
+        function confirmLogout(event) {
+            event.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                document.querySelector('.logout-form').submit();
+            }
+        }
+    </script>
+</body>
+</html>
